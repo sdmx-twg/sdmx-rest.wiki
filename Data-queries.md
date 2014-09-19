@@ -1,4 +1,4 @@
-# Overview
+## Overview
 
 All the data disseminated in a repository compliant with the SDMX RESTful web services can be retrieved using the following syntax:
 
@@ -8,9 +8,9 @@ All the data disseminated in a repository compliant with the SDMX RESTful web se
 - `wsEntryPoint`: The *web service entry point* indicates the root of the web service. For this tutorial, the web service deployed by the European Central Bank for testing purposes will be used. Its entry point is: `http://a-sdw-wsrest.ecb.int/service/`
 - `resource`: The resource for data queries is `data`. The resource for metadata queries is `metadata`.
 
-# Path parameters
+## Path parameters
 
-## The flowRef path parameter: Defining the dataflow reference
+### The flowRef path parameter: Defining the dataflow reference
 
 The `flowRef` parameter represents a reference to the dataflow describing the data that needs to be returned. It is *mandatory*.
 
@@ -24,7 +24,7 @@ In order to see the dataflows available in the ECB web service mentioned in the 
 
 http://a-sdw-wsrest.ecb.int/service/dataflow
 
-## The key path parameter: Defining the dimension values of the data to be returned
+### The key path parameter: Defining the dimension values of the data to be returned
 
 As explained below, the **combination of dimensions allows statistical data to be uniquely identified**. Such a combination is known as a series key in SDMX and this is what is needed in the `key` parameter. This parameter is *optional* and defaults to `all` when left empty.
 
@@ -36,13 +36,13 @@ The **OR** operator is supported using the `+` character. For example, the follo
 
 You can of course combine **wildcarding and the OR** operator. For example, the following key can be used to retrieve daily or monthly exchange rates of any currency against the euro: `D+M..EUR.SP00.A`
 
-## The providerRef path parameter: Defining who supplies the data
+### The providerRef path parameter: Defining who supplies the data
 
 This parameter allows you to define who supplies the data you are interested in. The parameter is *optional* and defaults to `all` when left empty.
 
-# Query parameters
+## Query parameters
 
-## The startPeriod and endPeriod query parameters: Defining a date range
+### The startPeriod and endPeriod query parameters: Defining a date range
 
 It is possible to define a date range for which observations should be returned by using the `startPeriod` and/or `endPeriod` parameters. The values should be given according to the syntax defined in ISO 8601 or as SDMX reporting periods. The values will vary depending on the frequency. The supported formats are:
 
@@ -53,7 +53,7 @@ It is possible to define a date range for which observations should be returned 
 - `YYYY-W[01-53]` for weekly data (e.g.: 2013-W01).
 - `YYYY-MM-DD` for daily and business data (e.g.: 2013-01-01).
 
-## The updatedAfter query parameter: Retrieving deltas
+### The updatedAfter query parameter: Retrieving deltas
 
 By supplying a percent-encoded timestamp to the `updatedAfter` parameter, it is possible to **only retrieve the latest version of changed values** in the database since a certain point in time (so-called *updates and revisions* or *deltas*). This will include:
 
@@ -65,7 +65,7 @@ For example, the percent-encoded representation for `2009-05-15T14:15:00+01:00` 
 
 Developers who update their local databases should make use of the `updatedAfter` parameter as it is likely to significantly **improve performance**: Instead of systematically downloading data that have not changed, you will only receive the changes made in our database since the last time your client performed the same query.
 
-## The detail query parameter: Defining the amount of details
+### The detail query parameter: Defining the amount of details
 
 Using the `detail` parameter, it is possible to specify the **desired amount of information** to be returned by the web service. Possible options are:
 
@@ -74,11 +74,11 @@ Using the `detail` parameter, it is possible to specify the **desired amount of 
 - `serieskeysonly`: Only the series, but without the attributes and the observations, will be returned. This can be useful for performance reasons, to return the series that match a certain query, without returning the actual data.
 - `nodata`: The series, including the attributes, will be returned, but the observations will not be returned.
 
-## The firstNObservations and lastNObservations query parameters: Defining the number of observations to be returned
+### The firstNObservations and lastNObservations query parameters: Defining the number of observations to be returned
 
 Using the `firstNObservations` and/or `lastNObservations` parameters, it is possible to specify the **maximum number of observations** to be returned for each of the matching series, starting from the first observation (`firstNObservations`) or counting back from the most recent observation (`lastNObservations`). This can be useful for building an overview page, for example, where, for each indicator, you only display 2 values (the current one and the previous one).
 
-## Using the dimensionAtObservation query parameter: Defining the way the data should be organized in the returned message
+### Using the dimensionAtObservation query parameter: Defining the way the data should be organized in the returned message
 
 Using the `dimensionAtObservation` parameter, you can define **the way the data should be organized** in the returned message. Possible options are:
 
@@ -86,14 +86,14 @@ Using the `dimensionAtObservation` parameter, you can define **the way the data 
 - `AllDimensions`: This will return a *flat view* of the data, with no groupings.
 - The `ID of any other dimension`: This will return a *cross-sectional view* of the data.
 
-## Using the includeHistory query parameter: Retrieving how a time series evolved over time
+### Using the includeHistory query parameter: Retrieving how a time series evolved over time
 
 Using the `includeHistory` parameter, you can instruct the web service to return **previous versions of the matching data**. This is useful to see how the data have evolved over time, i.e. when new data have been released or when data have been revised or deleted. Possible options are:
 
 - `false`: Only the version currently in production will be returned. This is the default.
 - `true`: The version currently in production, as well as all previous versions, will be returned.
 
-# Examples
+## Examples
 
 - To retrieve the data for the series M.USD.EUR.SP00.A for the EXR dataflow: http://a-sdw-wsrest.ecb.int/service/data/EXR/M.USD.EUR.SP00.A
 
