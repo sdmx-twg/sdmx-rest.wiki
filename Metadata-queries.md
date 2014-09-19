@@ -51,7 +51,11 @@ Using the detail parameter, you can specify the **desired amount of information 
 ## Examples
 
 - To retrieve version 1.0 of the DSD with id ECB_EXR1 maintained by the ECB, as well as the code lists and the concepts used in the DSD: http://a-sdw-wsrest.ecb.int/service/datastructure/ECB/ECB_EXR1/1.0?references=children.
+
 - To retrieve the latest version in production of the DSD with id ECB_EXR1 maintained by the ECB, without the code lists and concepts of the DSD: http://a-sdw-wsrest.ecb.int/service/datastructure/ECB/ECB_EXR1.
+
 - To retrieve all DSDs maintained by the ECB, as well as the dataflows using these DSDs: http://a-sdw-wsrest.ecb.int/service/datastructure/ECB?references=dataflow.
+
 - To retrieve the latest version in production of all code lists maintained by all maintenance agencies, but without the codes: http://a-sdw-wsrest.ecb.int/service/codelist?detail=allstubs.
+
 - The structure keyword can be used to retrieve metadata regardless of their type (code list, concept scheme, etc.). For example, to retrieve, as stubs, the latest version in production of all maintainable artefacts maintained by the ECB: http://a-sdw-wsrest.ecb.int/service/structure/ECB?detail=allstubs.
