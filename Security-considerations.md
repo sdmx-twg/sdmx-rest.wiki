@@ -17,5 +17,4 @@ the client. SSL/TLS supports this requirement using a combination of symmetric a
 
 ## Integrity
 
-Integrity refers to the process of guaranteeing that resources cannot be accidentally or maliciously modified. Support this requirement using SSL/TLS. SSL/TLS supports this requirement by calcul
-ating a message digest.
+Integrity refers to the process of guaranteeing that resources cannot be accidentally or maliciously modified. Support this requirement using SSL/TLS. SSL/TLS supports this requirement by calculating a message digest.
