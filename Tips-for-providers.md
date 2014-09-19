@@ -1,4 +1,4 @@
 [Content to come soon]
 - https
-- caching
+- caching (including vary header)
 - choice of formats
