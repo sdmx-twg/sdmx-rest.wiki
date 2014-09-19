@@ -1,6 +1,0 @@
-- [Data queries](Data-queries)
-- [Metadata queries](Metadata-queries)
-- [Schema queries](Schema-queries)
-- [HTTP content negotiation](HTTP-content-negotiation)
-- [Error handling](Error-handling)
-- [Security considerations](Security-considerations)
