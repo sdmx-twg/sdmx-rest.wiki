@@ -9,3 +9,7 @@ Let's say you want to get some exchange rates from a web service. And let's say 
 
 ## Opt for fat-free messages
 Plain text formats (XML, JSON, CSV, etc.) compress very well. Compressed data are typically several times smaller than uncompressed ones. In our tests, the compressed files were between 3 and ... 47 times smaller than the uncompressed ones, depending on the type of query and the selected formats. So, in order to optimise network transfer times, request **compressed representations** of the data, using the appropriate HTTP `Accept-Encoding header`.
+
+## Check the response status code
+The response status code is used to report potential issues. So, check it. It’s not always 200 (or 42).
+
