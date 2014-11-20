@@ -1,5 +1,5 @@
 ## Offer access over HTTPS
-Clients of web services have a high interest in ensuring that they are connected to the service they intend to consume and not to a rogue service masquerading as a trusted entity. To support this, please offer the possibility to **consume your service over HTTPS**.
+Clients of web services have a high interest in ensuring that they are connected to the service they intend to consume and not to a rogue service masquerading as a trusted entity. To support this, please offer the possibility to **consume your service over HTTPS**, and make sure your **SSL/TLS certificate** is/remains valid (i.e.: the domain/subdomains should match, the certificate should not be expired, etc.).
 
 ## Support various formats
 Different clients have different needs. By offering them the possibility to **choose between various formats** (XML, JSON, etc.), you improve the usability and accessibility of your service.
