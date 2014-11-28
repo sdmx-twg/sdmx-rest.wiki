@@ -7,7 +7,7 @@ By default, SDMX 2.1 web services are expected to return the most recent version
 ## Support data compression
 Plain text formats (XML, JSON, CSV, etc.) compress very well. Compressed data are typically several times smaller than uncompressed ones. In our tests, the compressed files were between 3 and ... 47 times smaller than the uncompressed ones, depending on the type of query and the selected formats. So, in order to optimise network transfer times, offer the possibility to **get compressed representations** of the data, using the appropriate HTTP `Accept-Encoding header`. See the section about [HTTP Content Negotiation](https://github.com/sdmx-twg/sdmx-rest/blob/master/v2_1/ws/rest/docs/4_6_conneg.md) for additional information.
 
-## Support Cross-origin queries of web clients
+## Support Cross-origin queries
 Clients written in Python, Java, .Net, etc. typically won't have any problems getting the data. But what about the HTML5/JavaScript clients running within a browser? Because of the [Same-origin policy](https://en.wikipedia.org/wiki/Same-origin_policy), these won't be able to access your web service without additional work, unless you enable the sharing of resources across domains. One way of doing that, is to configure your service to **[support CORS headers](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing)**. Just make sure the CORS headers are also added in case of errors, else the JavaScript clients will be left clueless about why an error happened.
 
 ## Support caching headers
