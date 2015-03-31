@@ -1,4 +1,3 @@
-# Where is it used?
 The SDMX RESTful api is used by several organisations, to power their statistical dissemination platform. This page offers a (non-exhaustive) list of SDMX 2.1 RESTful web services.
 
 ## ECB
