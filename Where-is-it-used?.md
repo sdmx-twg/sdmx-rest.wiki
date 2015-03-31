@@ -10,6 +10,9 @@ Eurostat offers [programmatic access to Eurostat data](http://ec.europa.eu/euros
 ## FAO
 The Food and Agricultural Organization of the United Nations offers access to their data and metadata via an SDMX 2.1 RESTful web service, comprising the [SDMX Registry and SDMX Repository operations](http://data.fao.org/sdmx).
 
+## ILO
+The International Labour Organization offers to retrieve data disseminated to the [ILOSTAT database via SDMX web services](https://www.ilo.org/ilostat/faces/home/statisticaldata/technical_page?_adf.ctrl-state=1bx1njihdm_17&_afrLoop=86310661145601).
+
 ## ISTAT
 The Italian National Institute of Statistics offers to access the data disseminated to their [Data Warehouse via an SDMX RESTful web service](http://sdmx.istat.it/SDMXWS/rest/).
 
