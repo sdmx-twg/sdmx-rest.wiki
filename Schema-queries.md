@@ -7,7 +7,7 @@ In order to retrieve the schemas, the following syntax can be used:
 `protocol://wsEntryPoint/resource/context/agencyID/resourceID/version`
 
 - `protocol`: RESTful web services are typically available over http and https.
-- `wsEntryPoint`: The web service entry point indicates the root of the web service. For this tutorial, the web service deployed by the European Central Bank for testing purposes will be used. Its entry point is: http://a-sdw-wsrest.ecb.int/service/
+- `wsEntryPoint`: The web service entry point indicates the root of the web service.
 - `resource`: The resource to be used to retrieve an XML schema is schema.
 
 ## Path parameters
@@ -21,3 +21,5 @@ The remaining path parameters (`agencyId`, `resourceID` and `version`) are used 
 ## Example
 
 In order to retrieve the XML schema that defines the validation rules for data structured according to version 1.0 of the ECB_EXR1 DSD maintained by the ECB, the following query should be executed: http://a-sdw-wsrest.ecb.int/service/schema/datastructure/ECB/ECB_EXR1/1.0
+
+Note: The examples on this page use the **test** services provided by the ECB and are therefore not suitable for production use. To retrieve data and metadata from the **production** instance, please use the following [resource](https://sdw-wsrest.ecb.europa.eu) instead.
