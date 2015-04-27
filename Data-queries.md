@@ -5,7 +5,7 @@ All the data disseminated in a repository compliant with the SDMX RESTful web se
 `protocol://wsEntryPoint/resource/flowRef/key/providerRef?startPeriod=value&endPeriod=value&updatedAfter=value&firstNObservations=value&lastNObservations=value&detail=value&includeHistory=value`
 
 - `protocol`: RESTful web services are typically available over http and https.
-- `wsEntryPoint`: The *web service entry point* indicates the root of the web service. For this tutorial, the web service deployed by the European Central Bank for testing purposes will be used. Its entry point is: `http://a-sdw-wsrest.ecb.int/service/`
+- `wsEntryPoint`: The *web service entry point* indicates the root of the web service.
 - `resource`: The resource for data queries is `data`. The resource for metadata queries is `metadata`.
 
 ## Path parameters
