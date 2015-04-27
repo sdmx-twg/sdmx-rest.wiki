@@ -14,7 +14,7 @@ The following syntax is used for metadata queries:
 protocol://wsEntryPoint/resource/agencyID/resourceID/version?detail=value&references=value.
 
 - `Protocol`: Web services are typically available over http and https.
-- `wsEntryPoint`:  The web service entry point indicates the root of the web service. For this tutorial, the web service deployed by the European Central Bank for testing purposes will be used. Its entry point is: `http://a-sdw-wsrest.ecb.int/service/`
+- `wsEntryPoint`:  The web service entry point indicates the root of the web service.
 - `resource`: The following resources are typically made available by SDMX web services: datastructure, metadatastructure, categoryscheme, conceptscheme, codelist, hierarchicalcodelist, organisationscheme, agencyscheme, dataproviderscheme, dataconsumerscheme, organisationunitscheme, dataflow, metadataflow, reportingtaxonomy, provisionagreement, structureset, process, categorisation, contentconstraint, attachmentconstraint, structure
 
 ## Path parameters
@@ -59,3 +59,5 @@ Using the detail parameter, you can specify the **desired amount of information 
 - To retrieve the latest version in production of all code lists maintained by all maintenance agencies, but without the codes: http://a-sdw-wsrest.ecb.int/service/codelist?detail=allstubs.
 
 - The structure keyword can be used to retrieve metadata regardless of their type (code list, concept scheme, etc.). For example, to retrieve, as stubs, the latest version in production of all maintainable artefacts maintained by the ECB: http://a-sdw-wsrest.ecb.int/service/structure/ECB?detail=allstubs.
+
+Note: The examples on this page use the **test** services provided by the ECB and are therefore not suitable for production use. To retrieve data and metadata from the **production** instance, please use the following [resource](https://sdw-wsrest.ecb.europa.eu) instead.
