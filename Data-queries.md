@@ -20,9 +20,9 @@ If the parameter contains only one of these 3 elements, it is considered to be t
 
 If the string contains only two of these 3 elements, they are considered to be the **identifier of the agency** maintaining the dataflow and the **identifier of the dataflow**. The value for the dataflow version will default to `latest`.
 
-In order to see the dataflows available in the ECB web service mentioned in the overview, a metadata query for all dataflows can be performed:
+In order to see all dataflows available in the target web service, a metadata query for all dataflows can be performed:
 
-http://a-sdw-wsrest.ecb.int/service/dataflow
+http://ws-entry-point/dataflow
 
 ### The key path parameter: Defining the dimension values of the data to be returned
 
@@ -103,3 +103,5 @@ Using the `includeHistory` parameter, you can instruct the web service to return
 As mentioned previously, the ISO 8601 timestamp needs to be percent-encoded.
 
 - To retrieve the data matching the supplied series key and restricting the start and end dates: http://a-sdw-wsrest.ecb.int/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2009-05-01&endPeriod=2009-05-31
+
+Note: The examples on this page use the **test** services provided by the ECB and are therefore not suitable for production use. To retrieve data and metadata from the **production** instance, please use the following [resource](https://sdw-wsrest.ecb.europa.eu) instead.
