@@ -15,5 +15,8 @@ The International Labour Organization offers to retrieve data disseminated to th
 ## ISTAT
 The Italian National Institute of Statistics offers to access the data disseminated to their [Data Warehouse via an SDMX RESTful web service](http://sdmx.istat.it/SDMXWS/rest/).
 
+## OECD
+The Organisation for Economic Co-operation and Development has an [application programming interface (API)](https://data.oecd.org/api/) that provides access to datasets in the catalogue of OECD databases.
+
 ## SDMX Global Registry
 All the metadata maintained in the SDMX Global Registry (SDMX cross-domain concepts and codelists, Global Data Structure Definitions, etc.) can be retrieved using the [Registry RESTful web service](https://registry.sdmx.org/webservices.html).
