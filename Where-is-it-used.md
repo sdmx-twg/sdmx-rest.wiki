@@ -20,3 +20,6 @@ The Organisation for Economic Co-operation and Development has an [application p
 
 ## SDMX Global Registry
 All the metadata maintained in the SDMX Global Registry (SDMX cross-domain concepts and codelists, Global Data Structure Definitions, etc.) can be retrieved using the [Registry RESTful web service](https://registry.sdmx.org/webservices.html).
+
+## World Bank
+The World Bank offers programmatic access to the UNCTAD TRAINS dataset, with additional datasets scheduled for release in the near future. All the data, as well as relevant metadata can be downloaded using their [RESTful web service](http://wits.worldbank.org/data/public/WITSAPI_UserGuide.pdf).
