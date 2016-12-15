@@ -16,3 +16,11 @@ If you wish to retrieve the data in another format, the appropriate *mime type* 
 - `application/vnd.sdmx.data+json;version=1.0.0-wd`
 
 You can also enable **data compression** using the `Accept-Encoding HTTP header` field. Compressed messages are typically significantly smaller than uncompressed messages, which can lead to some improvements when transferring large amount data over the network.
+
+You can use the `Accept-Language header` to indicate the **language preferences** of the client. Multiple values, along with their respective weights, are possible. For example:
+
+```
+Accept-Language: ru, en-gb;q=0.8, en;q=0.7
+```
+
+Last but not least, services that support content negotiation should use the `Vary header` to indicate the list of headers that are relevant for that service. This will **help web caches and Content Delivery Networks** to build appropriate cache keys.
