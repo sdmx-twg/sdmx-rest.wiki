@@ -25,7 +25,7 @@ Currently, the SDMX RESTful API uses the [HTTP content negotiation](https://gith
 The problem is that end users, on their browser, cannot set the HTTP `Accept` header, unless they use a dedicated extension (aka plugin) such as Postman; hence, they are always presented with the default representation that the specific web service implementation has. For this use case, some providers of SDMX REST web services have extended their API to allow end users to select the required representation.
 
 ### Query parameters for representation
-As an example of extending the SDMX RESTful API, a proposal for new query parameters is presented here. Since the normative way of the SDMX RESTful specifications for requesting representation is the HTTP content negotiation mechanism and, in principle, the API should not specify the same functionality in alternative ways, this proposal should be treated as a best practice of how to extend the API and not as normative part of the standard.
+As an example of extending the SDMX RESTful API, a proposal for new query parameters is presented here. Since the normative way of the SDMX RESTful specifications for requesting representation is the HTTP content negotiation mechanism and, in principle, the API should not specify the same functionality in alternative ways, this proposal should be treated as an example of how to extend the API and not as normative part of the standard.
 
 The *mime types* for the `Accept` header, as specified by the SDMX RESTful API, may be found [here](https://github.com/sdmx-twg/sdmx-rest/wiki/HTTP-content-negotiation) and follow the following pattern:
 `application/vnd.sdmx.<representation>+<format>;version=<version>`, where:
