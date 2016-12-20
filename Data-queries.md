@@ -55,15 +55,79 @@ It is possible to define a date range for which observations should be returned 
 
 ### The updatedAfter query parameter: Retrieving deltas
 
-By supplying a percent-encoded timestamp to the `updatedAfter` parameter, it is possible to **only retrieve the latest version of changed values** in the database since a certain point in time (so-called *updates and revisions* or *deltas*). This will include:
+By supplying a percent-encoded timestamp to the `updatedAfter` parameter, it is possible to **only retrieve the latest version of changed values** in the database since a certain point in time (so-called *updates and revisions* or *deltas*).
 
-- The observations that have been **added** since the last time the query was performed.
-- The observations that have been **revised** since the last time the query was performed.
-- The observations that have been **deleted** since the last time the query was performed.
+The response to such a query could include one or more dataset(s) representing:
 
-For example, the percent-encoded representation for `2009-05-15T14:15:00+01:00` would be: `2009-05-15T14%3A15%3A00%2B01%3A00`
+1. The observations that have been **added** since the last time the query was performed.
+1. The observations that have been **revised** since the last time the query was performed.
+1. The observations that have been **deleted** since the last time the query was performed.
 
-Developers who update their local databases should make use of the `updatedAfter` parameter as it is likely to significantly **improve performance**: Instead of systematically downloading data that have not changed, you will only receive the changes made in our database since the last time your client performed the same query.
+An example of the above can be seen when querying the ECB's web services and asking for the *deltas* using the following parameters:
+- `updatedAfter=2014-11-01T00%3A00%3A00%2B01%3A00`
+the percent-encoded representation of `2014-11-01T00:00:00+01:00` as the point in time of our last retrieval of data
+- `startPeriod=1999&endPeriod=1999`
+to limit the answer to 1999
+
+In this example, cases 1 & 3 can be observed in the following response message:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<message:GenericData xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:generic="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/data/generic" xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message http://sdw-wsrest.ecb.europa.eu:80/vocabulary/sdmx/2_1/SDMXMessage.xsd http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common http://sdw-wsrest.ecb.europa.eu:80/vocabulary/sdmx/2_1/SDMXCommon.xsd http://www.sdmx.org/resources/sdmxml/schemas/v2_1/data/generic http://sdw-wsrest.ecb.europa.eu:80/vocabulary/sdmx/2_1/SDMXDataGeneric.xsd">
+    <message:Header>
+        <message:ID>388d1c9a-d187-4f6a-8792-e117cf34047f</message:ID>
+        <message:Test>false</message:Test>
+        <message:Prepared>2016-12-20T16:19:56.398+01:00</message:Prepared>
+        <message:Sender id="ECB"/>
+        <message:Structure structureID="ECB_RTD1" dimensionAtObservation="TIME_PERIOD">
+            <common:Structure>
+                <URN>urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ECB:ECB_RTD1(1.0)</URN>
+            </common:Structure>
+        </message:Structure>
+    </message:Header>
+    <message:DataSet action="Replace" validFromDate="2016-12-20T16:19:56.398+01:00" structureRef="ECB_RTD1">
+        <generic:Series>
+            <generic:SeriesKey>
+                <generic:Value id="FREQ" value="A"/>
+                <generic:Value id="REF_AREA" value="S0"/>
+                <generic:Value id="ADJUSTMENT" value="N"/>
+                <generic:Value id="RT_ECON_CONCEPT" value="F_CEC_CGG_D0"/>
+                <generic:Value id="RT_DENOM" value="F"/>
+            </generic:SeriesKey>
+            <generic:Attributes>
+                <generic:Value id="DOM_SER_IDS" value="GFS.A.N.I8.W0.S13.S1.N.D.P32._Z._Z._T.XDC_R_B1GQ._Z.S.V.N._T"/>
+                <generic:Value id="COMPILATION" value="See &lt;a class=&quot;external&quot; href=&quot;https://www.ecb.europa.eu/stats/shared/download/stats/sdw/docu/rtdb_docu.pdf&quot;&gt; notes&lt;/a&gt;; block Annual; series: N"/>
+                <generic:Value id="TITLE" value=" Government collective consumption (as % of GDP)"/>
+                <generic:Value id="TITLE_COMPL" value="Euro area (moving concept in the Real Time database context) - Collective consumption expenditure (P32, ESA 95) - All sectors/ unspecified/ not applicable (ESA95)-NCBs - General government (ESA95)-NCBs - Non-financial flows current prices - Percentage"/>
+            </generic:Attributes>
+            <generic:Obs>
+                <generic:ObsDimension value="1999"/>
+                <generic:ObsValue value="7.91201"/>
+                <generic:Attributes>
+                    <generic:Value id="OBS_STATUS" value="A"/>
+                    <generic:Value id="OBS_CONF" value="F"/>
+                </generic:Attributes>
+            </generic:Obs>
+        </generic:Series>
+    </message:DataSet>
+    <message:DataSet action="Delete" validToDate="2016-12-20T16:19:56.440+01:00" structureRef="ECB_RTD1">
+        <generic:Series>
+            <generic:SeriesKey>
+                <generic:Value id="FREQ" value="A"/>
+                <generic:Value id="REF_AREA" value="S0"/>
+                <generic:Value id="ADJUSTMENT" value="N"/>
+                <generic:Value id="RT_ECON_CONCEPT" value="F_CEC_CGG_D0"/>
+                <generic:Value id="RT_DENOM" value="F"/>
+            </generic:SeriesKey>
+            <generic:Obs>
+                <generic:ObsDimension value="1999"/>
+            </generic:Obs>
+        </generic:Series>
+    </message:DataSet>
+</message:GenericData>
+```
+
+Developers who update their local databases should make use of the `updatedAfter` parameter as it is likely to significantly **improve performance**: Instead of systematically downloading data that may not have changed, you would only receive the minimum changes to be made in your database since the last time your client performed the same query.
 
 ### The detail query parameter: Defining the amount of details
 
