@@ -66,8 +66,6 @@ The response to such a query could include one or more dataset(s) representing:
 An example of the above can be seen when querying the ECB's web services and asking for the *deltas* using the following parameters:
 - `updatedAfter=2014-11-01T00%3A00%3A00%2B01%3A00`
 the percent-encoded representation of `2014-11-01T00:00:00+01:00` as the point in time of our last retrieval of data
-- `startPeriod=1999&endPeriod=1999`
-to limit the answer to 1999
 
 In this example, cases 1 & 3 can be observed in the following response message:
 
