@@ -122,6 +122,33 @@ Using the `includeHistory` parameter, you can instruct the web service to return
 - `false`: Only the version currently in production will be returned. This is the default.
 - `true`: The version currently in production, as well as all previous versions, will be returned.
 
+Combining this query with that of the `updatedAfter` would give you all the changes that have been done from that point in time. It would give you the *history* and not the *deltas* between that point in time and today.
+
+Here is an example response message:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<message:GenericData xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:generic="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/data/generic" xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message http://sdw-wsrest.ecb.europa.eu:80/vocabulary/sdmx/2_1/SDMXMessage.xsd http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common http://sdw-wsrest.ecb.europa.eu:80/vocabulary/sdmx/2_1/SDMXCommon.xsd http://www.sdmx.org/resources/sdmxml/schemas/v2_1/data/generic http://sdw-wsrest.ecb.europa.eu:80/vocabulary/sdmx/2_1/SDMXDataGeneric.xsd">
+    <message:Header>
+        <message:ID>a2c99026-00c8-4f9a-a3d4-1891f89bd2b0</message:ID>
+        <message:Test>false</message:Test>
+        <message:Prepared>2016-12-20T17:16:51.578+01:00</message:Prepared>
+        <message:Sender id="ECB"/>
+        <message:Structure structureID="ECB_RTD1" dimensionAtObservation="TIME_PERIOD">
+            <common:Structure>
+                <URN>urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ECB:ECB_RTD1(1.0)</URN>
+            </common:Structure>
+        </message:Structure>
+    </message:Header>
+    <message:DataSet action="Replace" validFromDate="2014-12-03T15:30:00.000+01:00" structureRef="ECB_RTD1">[...]</message:DataSet>
+    <message:DataSet action="Replace" validFromDate="2015-06-02T15:30:00.000+02:00" structureRef="ECB_RTD1">[...]</message:DataSet>
+    <message:DataSet action="Replace" validFromDate="2015-10-21T15:30:00.000+02:00" structureRef="ECB_RTD1">[...]</message:DataSet>
+    <message:DataSet action="Replace" validFromDate="2016-06-01T15:30:00.000+02:00" structureRef="ECB_RTD1">[...]</message:DataSet>
+    <message:DataSet action="Delete" validToDate="2014-11-05T15:30:00.000+01:00" structureRef="ECB_RTD1">[...]</message:DataSet>
+</message:GenericData>
+```
+
+In the response the `action` & the `validFromDate` attributes of the `Dataset` element are both equally important.
+
 ## Examples
 
 - To retrieve the data for the series M.USD.EUR.SP00.A for the EXR dataflow: http://a-sdw-wsrest.ecb.int/service/data/EXR/M.USD.EUR.SP00.A
