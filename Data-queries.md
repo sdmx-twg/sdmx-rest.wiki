@@ -120,7 +120,7 @@ Using the `includeHistory` parameter, you can instruct the web service to return
 - `false`: Only the version currently in production will be returned. This is the default.
 - `true`: The version currently in production, as well as all previous versions, will be returned.
 
-Combining this query with that of the `updatedAfter` would give you all the changes that have been done from that point in time. It would give you the *history* and not the *deltas* between that point in time and today.
+Such a query would give you the *history* and not the *deltas* between that point in time and today.
 
 Here is an example response message:
 ```xml
@@ -146,6 +146,7 @@ Here is an example response message:
 ```
 
 In the response the `action` & the `validFromDate` attributes of the `Dataset` element are both equally important.
+While the `action` attribute indicates what needs to be done, the `validFromDate` attribute allow defining the validity periods of the reported data.
 
 ## Examples
 
