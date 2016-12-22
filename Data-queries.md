@@ -146,7 +146,7 @@ Here is an example response message:
 ```
 
 In the response the `action` & the `validFromDate` attributes of the `Dataset` element are both equally important.
-While the `action` attribute indicates what needs to be done, the `validFromDate` attribute allow defining the validity periods of the reported data.
+While the `action` attribute indicates what needs to be done, the `validFromDate` attribute allows defining the validity periods of the reported data.
 
 ## Examples
 
