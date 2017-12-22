@@ -53,6 +53,8 @@ It is possible to define a date range for which observations should be returned 
 - `YYYY-W[01-53]` for weekly data (e.g.: 2013-W01).
 - `YYYY-MM-DD` for daily and business data (e.g.: 2013-01-01).
 
+In case data of varying frequencies are requested and the values set for the start and end periods are not in the format of the most granular frequency, it is necessary, for the service provider, to interpret the values of start and end periods using the most granular frequency. For example, in case daily, monthly and annual data are requested, and the values for the start and end periods are 2016 and 2017 respectively, these values should be interpreted by the service provider, as being equivalent to 2016-01-01 and 2017-12-31 respectively.
+
 ### The updatedAfter query parameter: Retrieving deltas
 
 By supplying a percent-encoded timestamp to the `updatedAfter` parameter, it is possible to **only retrieve the latest version of changed values** in the database since a certain point in time (so-called *updates and revisions* or *deltas*).
