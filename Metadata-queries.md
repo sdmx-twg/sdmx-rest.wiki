@@ -15,7 +15,7 @@ protocol://wsEntryPoint/resource/agencyID/resourceID/version?detail=value&refere
 
 - `Protocol`: Web services are typically available over http and https.
 - `wsEntryPoint`:  The web service entry point indicates the root of the web service.
-- `resource`: The following resources are typically made available by SDMX web services: datastructure, metadatastructure, categoryscheme, conceptscheme, codelist, hierarchicalcodelist, organisationscheme, agencyscheme, dataproviderscheme, dataconsumerscheme, organisationunitscheme, dataflow, metadataflow, reportingtaxonomy, provisionagreement, structureset, process, categorisation, contentconstraint, attachmentconstraint, structure
+- `resource`: The following resources are typically made available by SDMX web services: datastructure, metadatastructure, categoryscheme, conceptscheme, codelist, hierarchicalcodelist, organisationscheme, agencyscheme, dataproviderscheme, dataconsumerscheme, organisationunitscheme, dataflow, metadataflow, reportingtaxonomy, provisionagreement, structureset, process, categorisation, contentconstraint, actualconstraint, allowedconstraint, attachmentconstraint, structure
 
 ## Path parameters
 
