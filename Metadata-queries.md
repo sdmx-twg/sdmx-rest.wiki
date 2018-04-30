@@ -47,6 +47,8 @@ Using the detail parameter, you can specify the **desired amount of information 
 - `allstubs`: All artefacts will be returned as stubs.
 - `referencestubs`: The referenced artefacts will be returned as stubs.
 - `referencepartial`: The referenced item schemes should only include items used by the artefact to be returned.
+- `allcompletestubs`: All artefacts should be returned as complete stubs, containing identification information, the artefacts' name, description, annotations and isFinal information.
+- `referencecompletestubs`: The referenced artefacts should be returned as complete stubs, containing identification information, the artefacts' name, description, annotations and isFinal information.
 - `full`: All available information for all artefacts will be returned. This is the default.
 
 ## Examples
