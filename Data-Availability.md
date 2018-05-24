@@ -13,7 +13,57 @@ The API response to the data query depends on the **mode** the API is called wit
 * The **distinct values** which will be contained in the resultant dataset, should the data query be run against the Data API. **mode=exact** 
 * The **valid future selections** that could be passed to the Data API based on the current data query selections.   **mode=available**
 
-These two modes are described in more detail in the following sections.
+To highlight the difference between the response mode, consider the following dataset.
+
+| Reference Area| Employment Status | Sex  |
+| ------------- |:-----------------:| ----:|
+| UK            | EMP               | M    |
+| FR            | EMP               | M    |
+| FR            | UEMP              | F    |
+
+The client calls the availability API with the query **Reference Area=FR** and **Sex=F**.  This is the response:
+
+**mode=exact**
+
+|Dimension         |Values    |
+| -----------------| --------:|
+|Reference Area    | FR       |
+|Employment Status | UEMP     |
+|SEX               | F        |
+
+Mode exact has found only one series matches this query, and returned to the client the distinct values per dimension.  In this case there is only one distinct value per dimension.
+
+**mode=available**
+
+|Dimension         |Values    |
+| -----------------| --------:|
+|Reference Area    | FR       |
+|Employment Status | UEMP     |
+|SEX               | **M**, F |
+
+Mode available has determined that the UK is no longer a valid selection.  If the UK were chosen, no data would be returned for that Reference Area.  If the user were to include Employment Status=EMP this would result in no data being returned at all.  The difference in this mode is that the service has determined that SEX=M is a valid selection, if this was to be added to the data query it would result in more series being retured.
+
+If the user was to add to their query **Sex=M**, the query becomes **Reference Area=FR** and **Sex=M + F** and the response would change as follows.
+
+**mode=exact**
+
+|Dimension         |Values    |
+| -----------------| --------:|
+|Reference Area    | FR       |
+|Employment Status | EMP, UEMP|
+|SEX               | M, F     |
+
+The service has detected two series that match the query criteria, and responded with the distinct code values for each dimension for those matches.
+
+**mode=available**
+
+|Dimension         |Values      |
+| -----------------| ----------:|
+|Reference Area    | **UK**, FR |
+|Employment Status | EMP, UEMP  |
+|SEX               | M, F       |
+
+Reference Area UK has now become available, this is because if the user were to now select Reference Area=UK they would add additional series to the query response.  In addition both Employment Status values are available.  The Employment Status dimension currently has no query selections on it, this means the dimension has no filters imposed.  The service has determined that the user can impose a filter for either EMP or UEMP and the incusion of these filters will not result in an empty dataset being returned.
 
 ## Temporal coverage
 For DSDs that have a Time Dimension, temporal coverage can be included in the ContentConstraint's **ReferencePeriod** element.  The ReferencePeriod is used to indicate the earliest and latest observation dates available for the sub-cube of data based on the current data query.  
