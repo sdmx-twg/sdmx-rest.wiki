@@ -1,7 +1,7 @@
 # About the Data Availability API  
 The Data Availability API is the RESTful web service accessed via the 'availableconstraint' resource, and is documented in the SDMX Web Service Guidelines.
 
-The API is provided to enable external services to determine **what data is available for a Dataflow, based on a current data query selection state**, without having to retrieve the full dataset.
+The API is provided to enable external services to determine **what data is available for a Dataflow, based on a current data query selection state**, without having to retrieve the full dataset. The main use case is to offer an easy and efficient way for clients of the web service to build a data query form based on the available dimension values.
 
 # API Response
 ## Response SDMX Structure
@@ -11,7 +11,9 @@ The response from the Data Availability API is an SDMX Content Constraint contai
 The API response to the data query depends on the **mode** the API is called with.  'mode' is a query parameter to the API, and if not provided defaults to 'mode=exact' .  Depending on the mode, the returned values represent either:
 
 * The **distinct values** which will be contained in the resultant dataset, should the data query be run against the Data API. **mode=exact** 
-* The **valid future selections** that could be passed to the Data API based on the current data query selections.  These two modes are described in more detail in the following sections. **mode=available**
+* The **valid future selections** that could be passed to the Data API based on the current data query selections.   **mode=available**
+
+These two modes are described in more detail in the following sections.
 
 ## Temporal coverage
 For DSDs that have a Time Dimension, temporal coverage can be included in the ContentConstraint's **ReferencePeriod** element.  The ReferencePeriod is used to indicate the earliest and latest observation dates available for the sub-cube of data based on the current data query.  
@@ -21,7 +23,7 @@ For DSDs that have a Time Dimension, temporal coverage can be included in the Co
 ## Metrics
 The ContentConstraint may define up to two additional Annotations used to capture the metrics for the **number of series** and the **number of observations** which will be returned if the data query presented to this API were run against the data API.  
 
-The Metrics annotations are attached to the ContentConstraint, and have AnnoationType of '**sdmx_metrics**' an Id of '**series_count**' or '**obs_count**' depending on the metric being reported, and the Annotation Title is used to report the count, which is a positive Integer value.
+The Metrics annotations are attached to the ContentConstraint, and have AnnotationType of '**sdmx_metrics**' an Id of '**series_count**' or '**obs_count**' depending on the metric being reported, and the Annotation Title is used to report the count, which is a positive Integer value.
 
 **Note**: Metrics are only included if the service has the information available to provide the count.  A request for metrics may include only series counts, or no metrics at all depending on the service.
 
@@ -29,14 +31,14 @@ The Metrics annotations are attached to the ContentConstraint, and have Annoatio
 If a client application is only interested in the data available for a single Dimension of the dataset, for example if the client is building a code picker form for only the 'Reporting Country' Dimension, then the client is able to specify that this using the **componentId** path parameter.  If this is the case, the CubeRegion will only include information of the distinct values for the specified Dimension.
 
 ## Referenced Structures
-The client is able to include referenced structures used by the Constraint by using the '**references**' parameter, for example if a Dimension is coded, and references are returned, the Dimension's Codelist will be included in the response.  Importantly only the Codelist will only include Codes which are part of the Constraint.  
+The client is able to include referenced structures used by the Constraint by using the '**references**' parameter, for example if a Dimension is coded, and references are returned, the Dimension's Codelist will be included in the response.  Importantly the Codelist will only include Codes which are part of the Constraint.  
 
 Included references are:
-* Dataflow - referenced directly by the Constraint
-* Data Structure Definition - referenced by the Dataflow
-* Codelists - which contain only the Codes identified in the Constraint
-* Concept Schemes - which contain only the Concepts used by the Constraint
-* Data Provider Scheme - which contain only the Data Providers who have provided data for the Dataflow
+* **Dataflow** - referenced directly by the Constraint
+* **Data Structure Definition** - referenced by the Dataflow
+* **Codelists** - which contain only the Codes identified in the Constraint
+* **Concept Schemes** - which contain only the Concepts used by the Constraint
+* **Data Provider Scheme** - which contain only the Data Providers who have provided data for the Dataflow
 
 # Use Case with Worked Example
 ## Build Data Query form
@@ -46,9 +48,9 @@ To build an HTML data query form.  The data query form enables users of the UI t
 ### Workflow
 1. Query Data Availability API with a query for all data for the dataflow, and include all references.  
 
-`http://ws-entry-point/data/ECB_EXR1_WEB/?references=all` 
+`http://ws-entry-point/availableconstraint/ECB_EXR1_WEB/?references=all` 
 
-2. The response includes the Content Constraint, Data Structure Definition, iterate the Dimensions to build the Dimension picker.  For each Dimension get the Concept, this provides the human readable label, get the value in the chosen locale.  the Cube Region Constraint provides the available values for the Dimension.  If the Dimension is coded, then the Codelist can be used to decode the value in the chosen locale.  The Code will additionally provide any hierarchy information.  An HTML checkbox is created for each available dimension value.
+2. The response includes the Content Constraint, Data Structure Definition, iterate the Dimensions to build the Dimension picker.  For each Dimension get the Concept, this provides the human readable label, get the value in the chosen locale.  The Cube Region Constraint provides the available values for the Dimension.  If the Dimension is coded, then the Codelist can be used to decode the value in the chosen locale.  The Code will additionally provide any hierarchy information.  An HTML checkbox is created for each available dimension value.
 
 ## Update Data Query form based on code selection state
 ### Description
@@ -74,13 +76,13 @@ A concrete example is if there is the following data available for a dataset:
  ### Workflow
 1. When the user adds or removes a data query filter by checking or unchecking a checkbox, call the Data Availability API with current data query state and mode=available.
 
-`http://ws-entry-point/data/EMPLOYMENT/UK+FR..M?mode=available` 
+`http://ws-entry-point/availableconstraint/EMPLOYMENT/UK+FR..M?mode=available` 
 
 2. The response will include only the values which remain valid selections.  Use this information to enable or disable the dimension values.
 
 ## Prevent Client from executing Data Query which exceeds server limit
 ### Description
-The server has imposed a limit on 2000 series, if data queries exceed this limit then they will receive an error.  The use case is to prevent a user inadvertently running a query from the web User Interface.
+Let’s imagine a situation where  the service has imposed a limit on 2000 series per query. If the servie recieves a data query which results in more series being returned, then the client will receive an error response.  This use case is to prevent a user inadvertently running a query from the web User Interface which exceeds the limit imposed by this service.
 
  ### Workflow
 1. When the user adds or removes a data query filter by checking or unchecking a checkbox, call the Data Availability API with the current data query state
