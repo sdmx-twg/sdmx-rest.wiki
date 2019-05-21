@@ -10,7 +10,7 @@ Eurostat offers [programmatic access to Eurostat data](http://ec.europa.eu/euros
 The Food and Agricultural Organization of the United Nations offers access to their data and metadata via an SDMX 2.1 RESTful web service, comprising the [SDMX Registry and SDMX Repository operations](http://data.fao.org/sdmx).
 
 ## ILO
-The International Labour Organization offers to retrieve data disseminated to the [ILOSTAT database via SDMX web services](https://www.ilo.org/ilostat/faces/home/statisticaldata/technical_page?_adf.ctrl-state=1bx1njihdm_17&_afrLoop=86310661145601).
+The International Labour Organization offers to retrieve data disseminated to the [public via SDMX web services](https://www.ilo.org/sdmx/rest).
 
 ## ISTAT
 The Italian National Institute of Statistics offers to access the data disseminated to their [Data Warehouse via an SDMX RESTful web service](http://sdmx.istat.it/SDMXWS/rest/).
@@ -20,6 +20,9 @@ The Organisation for Economic Co-operation and Development has an [application p
 
 ## SDMX Global Registry
 All the metadata maintained in the SDMX Global Registry (SDMX cross-domain concepts and codelists, Global Data Structure Definitions, etc.) can be retrieved using the [Registry RESTful web service](https://registry.sdmx.org/webservices.html).
+
+## UNdata
+UN data can be retrieved using their [RESTful web service](http://data.un.org/ws/rest).
 
 ## World Bank
 The World Bank offers programmatic access to the UNCTAD TRAINS dataset, with additional datasets scheduled for release in the near future. All the data, as well as relevant metadata can be downloaded using their [RESTful web service](http://wits.worldbank.org/data/public/WITSAPI_UserGuide.pdf).
