@@ -13,7 +13,7 @@ Various metadata resources can be retrieved from an SDMX web service. Below is a
 The following syntax is used for metadata queries:
 protocol://wsEntryPoint/resource/agencyID/resourceID/version?detail=value&references=value.
 
-- `Protocol`: Web services are typically available over http and https.
+- `protocol`: Web services are typically available over http and https.
 - `wsEntryPoint`:  The web service entry point indicates the root of the web service.
 - `resource`: The following resources are typically made available by SDMX web services: datastructure, metadatastructure, categoryscheme, conceptscheme, codelist, hierarchicalcodelist, organisationscheme, agencyscheme, dataproviderscheme, dataconsumerscheme, organisationunitscheme, dataflow, metadataflow, reportingtaxonomy, provisionagreement, structureset, process, categorisation, contentconstraint, actualconstraint, allowedconstraint, attachmentconstraint, structure
 
@@ -46,7 +46,7 @@ Using the detail parameter, you can specify the **desired amount of information 
 
 - `allstubs`: All artefacts will be returned as stubs.
 - `referencestubs`: The referenced artefacts will be returned as stubs.
-- `referencepartial`: The referenced item schemes should only include items used by the artefact to be returned.
+- `referencepartial`: The referenced item schemes should only include items used by the artefact to be returned. For example, a concept scheme would only contain the concepts used in a DSD, and its `isPartial` flag would be set to `true`. As another example, if a dataflow is constrained, then the codelists returned should only contain the subset of codes allowed by that constraint.
 - `allcompletestubs`: All artefacts should be returned as complete stubs, containing identification information, the artefacts' name, description, annotations and isFinal information.
 - `referencecompletestubs`: The referenced artefacts should be returned as complete stubs, containing identification information, the artefacts' name, description, annotations and isFinal information.
 - `full`: All available information for all artefacts will be returned. This is the default.
