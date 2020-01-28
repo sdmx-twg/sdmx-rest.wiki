@@ -14,3 +14,14 @@ Clients written in Python, Java, .Net, etc. typically won't have any problems ge
 The SDMX RESTful API allows a client to retrieve all data matching a query. In addition, using the `updatedAfter` parameter, it also allows a client to only retrieve what has changed since the last time the query was issued. This is a very powerful feature but it requires smart clients, able to handle partial updates. For the others, there is a 3rd option: retrieve **all data matching the query, but only if some of the matching data have changed**. To do so, simply add support for the caching mechanism offered by HTTP. In that scenario, a client sends an `If-Modified-Since` header, with a timestamp, and the web service returns the data, if something has changed, or an `HTTP 304 Not modified` status code otherwise. 
 
 If you add support for caching headers, don't forget to indicate, via the `Vary` header, which HTTP headers should be taken into account by the cache to build the cache key. Typical examples would be the HTTP `Accept` and `Accept-Encoding` header, as you don't want the cache to return SDMX-ML when the client has requested SDMX-JSON...
+
+## Version your API
+The SDMX-REST API follows semantic versioning. This means that the type and impact of changes is expressed using an API number made of 3 digits (e.g. v1.2.3).
+
+- The first digit (1 in the above example) indicates that changes (either new features or bug fixes) are not backward compatible.
+- The second digit (2 in the above example) indicates that features have been added in a backward compatible manner.
+- The third digit (3 in the above example) indicates that bugs have been fixed in a backward compatible manner.
+
+For clients of an SDMX-REST API, this means that only an increment of the first digit might be problematic, while any change to the second or third digit should be transparent to them (i.e. clients might not be able to leverage new features but at least they should not break).
+
+It is considered best practice to version an API, to avoid breaking clients in case of backward incompatible changes. As only changes to the first digit represent changes that are not backward compatible, it is recommended to **version the API based on the value of the first digit only**, e.g. `https://ws-entry-point/v1/`.
