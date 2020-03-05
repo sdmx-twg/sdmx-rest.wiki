@@ -51,6 +51,28 @@ Using the detail parameter, you can specify the **desired amount of information 
 - `referencecompletestubs`: The referenced artefacts should be returned as complete stubs, containing identification information, the artefacts' name, description, annotations and isFinal information.
 - `full`: All available information for all artefacts will be returned. This is the default.
 
+### Applicability of detail=referencepartial on the returned item schemes
+
+`referencepartial` applies to any dependency, regardless of its level. The table below describes the impact of using `referencepartial` on the referenced item schemes.
+
+| Maintainable artefact	| Meaning of detail=referencepartial |
+| --------------------- | ---------------------------------- |
+| AgencyScheme | Only the agencies maintaining the returned structures should be included in the returned agency scheme(s) |
+| CategoryScheme | Only the categories referenced by the returned categorisations or structure sets should be included in the returned category scheme(s) |
+| Codelist | Only the codes referenced by the returned categorisations, constraints, hierarchies or structure sets should be included in the returned codelist(s) |
+| DataConsumerScheme | Only the data consumers referenced by the returned categorisations, metadata structure definitions or structure sets should be included in the returned data consumer scheme(s) |
+| DataProviderScheme | Only the data providers referenced by the returned categorisations, constraints, provision agreements, metadata structure definitions or structure sets should be included in the returned data provider scheme(s) |
+| HierarchicalCodelist | Only the hierarchies referenced by the returned categorisations or structure sets should be included in the returned hierarchical codelist(s) |
+| OrganisationUnitScheme | Only the organisation units referenced by the returned categorisations, constraints, metadata structure definitions or structure sets in the returned organisation unit scheme(s) |
+| ReportingTaxonomy | Only the taxonomies referenced by the returned categorisations or structure sets should be included in the reporting taxonom(y|ies) |
+ 
+For example, a dataflow only references a data structure definition and, in addition, it may be referenced by one or more constraints. In case `references` is set to `all` and `detail` is set to `referencepartial`, the following should apply to the returned item schemes:
+
+- The concept scheme(s) should only include the concepts referenced by the data structure referenced by target dataflow;
+- The codelist(s) should only include the codes referenced by the constraint(s) referencing the target dataflow;
+- The data provider schemes(s) should only include the data provider(s) that are linked to the target dataflow via a provision agreement
+- The agency scheme(s) should only include the agencies maintaining the structural metadata to be returned (dataflow, constraints, data structures, etc.)
+
 ## Examples
 
 - To retrieve version 1.0 of the DSD with id ECB_EXR1 maintained by the ECB, as well as the code lists and the concepts used in the DSD: http://a-sdw-wsrest.ecb.int/service/datastructure/ECB/ECB_EXR1/1.0?references=children.
