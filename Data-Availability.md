@@ -86,7 +86,7 @@ The client is able to include referenced structures used by the Constraint by us
 Included references are:
 * **Dataflow** - referenced directly by the Constraint
 * **Data Structure Definition** - referenced by the Dataflow
-* **Codelist** - which contain only the Codes identified in the Constraint
+* **Codelist** - which contain only the Codes identified in the Constraint, with any Parent Codes also included even if they are not included in the Constraint
 * **Concept Scheme** - which contain only the Concepts used by the Constraint
 * **Data Provider Scheme** - which contain only the Data Providers who have provided data for the Dataflow
 
