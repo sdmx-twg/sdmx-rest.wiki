@@ -60,6 +60,7 @@ Using the detail parameter, you can specify the **desired amount of information 
 | AgencyScheme | Only the agencies maintaining the returned structures should be included in the returned agency scheme(s) |
 | CategoryScheme | Only the categories referenced by the returned categorisations or structure sets should be included in the returned category scheme(s) |
 | Codelist | Only the codes referenced by the returned categorisations, constraints, hierarchies or structure sets should be included in the returned codelist(s) |
+| ConceptScheme | Only the concepts referenced by the returned categorisations, data structure definitions, metadata structure definitions or structure sets should be included in the returned concept scheme(s) |
 | DataConsumerScheme | Only the data consumers referenced by the returned categorisations, metadata structure definitions or structure sets should be included in the returned data consumer scheme(s) |
 | DataProviderScheme | Only the data providers referenced by the returned categorisations, constraints, provision agreements, metadata structure definitions or structure sets should be included in the returned data provider scheme(s) |
 | HierarchicalCodelist | Only the hierarchies referenced by the returned categorisations or structure sets should be included in the returned hierarchical codelist(s) |
