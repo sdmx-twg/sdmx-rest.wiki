@@ -24,5 +24,8 @@ All the metadata maintained in the SDMX Global Registry (SDMX cross-domain conce
 ## UNdata
 UN data can be retrieved using their [RESTful web service](http://data.un.org/ws/rest).
 
+## UNICEF
+UNICEF’s Helix project, initiated by a catalytic fund from the Bill & Melinda Gates Foundation, has implemented public, web-based open data services that share our global public indicators on the state of children and women. These services use the UN (and most public agencies) preferred ISO data standard,  SDMX (Statistical Data and Metadata Exchange), together with internationally shared classifications to provide [globally accessible data for public consumption](https://sdmx.data.unicef.org/webservice/data.html).
+
 ## World Bank
 The World Bank offers programmatic access to the UNCTAD TRAINS dataset, with additional datasets scheduled for release in the near future. All the data, as well as relevant metadata can be downloaded using their [RESTful web service](http://wits.worldbank.org/data/public/WITSAPI_UserGuide.pdf).
