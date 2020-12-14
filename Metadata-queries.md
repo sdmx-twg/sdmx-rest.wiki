@@ -51,6 +51,30 @@ Using the detail parameter, you can specify the **desired amount of information 
 - `referencecompletestubs`: The referenced artefacts should be returned as complete stubs, containing identification information, the artefacts' name, description, annotations and isFinal information.
 - `full`: All available information for all artefacts will be returned. This is the default.
 
+Especially for the Item Query (i.e., the ability to request one or more Items of an Item Scheme), the full details of the Items requested are the following:
+* Identification
+* Names
+* Descriptions
+* Annotations
+* Other details except Items
+
+Since details are not exactly the same for all Item Schemes, the following table provides these details per Artefact type (`@` is used for XML attributes and `/` for XML elements).
+
+| Item | flat/nested | Details in Item Query |
+| ---- | ----------- | --------------------- |
+| Code | flat | @id, @urn, @uri, /Annotations, /Name, /Description, /Parent |
+| Concept | flat | @id, @urn, @uri, /Annotations, /Name, /Description, /Parent, /CoreRepresentation, /ISOConceptReference |
+| Agency | flat | @id, @urn, @uri, /Annotations, /Name, /Description, /Contact |
+| DataProvider | flat | @id, @urn, @uri, /Annotations, /Name, /Description, /Contact |
+| DataConsumer | flat | @id, @urn, @uri, /Annotations, /Name, /Description, /Contact |
+| OrganisationUnit | flat | @id, @urn, @uri, /Annotations, /Name, /Description, /Parent, /Contact |
+| Category | nested | @id, @urn, @uri, /Annotations, /Name, /Description |
+| ReportingCategory | nested | @id, @urn, @uri, /Annotations, /Name, /Description, /StructuralMetadata, /ProvisioningMetadata |
+
+While most Item Schemes are flat, hence the above table is easy to interprete, for Category Schemes and Reporting Taxonomies (which have a nested structure) the above table indicates that any child Item(s) of the Item(s) requested must not be included in an Item Query request.
+
+Further to the above, the reference resolution mechanism will be applied to all Items returned. For example, querying for a Category which has two ancestors in the hierarchy of the Category Scheme, will result into returning three Categories (the requested one and its ancestors), as well as all references of those three Categories.
+
 ### Applicability of detail=referencepartial on the returned item schemes
 
 `referencepartial` applies to any dependency, regardless of its level. The table below describes the impact of using `referencepartial` on the referenced item schemes.
