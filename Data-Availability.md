@@ -41,7 +41,7 @@ Mode exact has found only one series matches this query, and returned to the cli
 |Employment Status | UEMP     |
 |SEX               | **M**, F |
 
-Mode available has determined that the UK is no longer a valid selection.  If the UK were chosen, no data would be returned for that Reference Area.  If the user were to include Employment Status=EMP this would result in no data being returned at all.  The difference in this mode is that the service has determined that SEX=M is a valid selection, if this was to be added to the data query it would result in more series being retured.
+Mode available has determined that the UK is no longer a valid selection.  If the UK were chosen, no data would be returned for that Reference Area.  If the user were to include Employment Status=EMP this would result in no data being returned at all.  The difference in this mode is that the service has determined that SEX=M is a valid selection, if this was to be added to the data query it would result in more series being returned.
 
 If the user was to add to their query **Sex=M**, the query becomes **Reference Area=FR** and **Sex=M + F** and the response would change as follows.
 
@@ -63,7 +63,7 @@ The service has detected two series that match the query criteria, and responded
 |Employment Status | EMP, UEMP  |
 |SEX               | M, F       |
 
-Reference Area UK has now become available, this is because if the user were to now select Reference Area=UK they would add additional series to the query response.  In addition both Employment Status values are available.  The Employment Status dimension currently has no query selections on it, this means the dimension has no filters imposed.  The service has determined that the user can impose a filter for either EMP or UEMP and the incusion of these filters will not result in an empty dataset being returned.
+Reference Area UK has now become available, this is because if the user were to now select Reference Area=UK they would add additional series to the query response.  In addition both Employment Status values are available.  The Employment Status dimension currently has no query selections on it, this means the dimension has no filters imposed.  The service has determined that the user can impose a filter for either EMP or UEMP and the inclusion of these filters will not result in an empty dataset being returned.
 
 ## Temporal coverage
 For DSDs that have a Time Dimension, temporal coverage can be included in the ContentConstraint's **ReferencePeriod** element.  The ReferencePeriod is used to indicate the earliest and latest observation dates available for the sub-cube of data based on the current data query.  
@@ -132,7 +132,7 @@ A concrete example is if there is the following data available for a dataset:
 
 ## Prevent Client from executing Data Query which exceeds server limit
 ### Description
-Let’s imagine a situation where  the service has imposed a limit on 2000 series per query. If the servie recieves a data query which results in more series being returned, then the client will receive an error response.  This use case is to prevent a user inadvertently running a query from the web User Interface which exceeds the limit imposed by this service.
+Let’s imagine a situation where  the service has imposed a limit on 2000 series per query. If the service receives a data query which results in more series being returned, then the client will receive an error response.  This use case is to prevent a user inadvertently running a query from the web User Interface which exceeds the limit imposed by this service.
 
  ### Workflow
 1. When the user adds or removes a data query filter by checking or unchecking a checkbox, call the Data Availability API with the current data query state
