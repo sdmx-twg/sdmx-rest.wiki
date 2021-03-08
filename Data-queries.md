@@ -152,13 +152,11 @@ While the `action` attribute indicates what needs to be done, the `validFromDate
 
 ## Examples
 
-- To retrieve the data for the series M.USD.EUR.SP00.A for the EXR dataflow: http://a-sdw-wsrest.ecb.int/service/data/EXR/M.USD.EUR.SP00.A
+- To retrieve the data for the series M.USD.EUR.SP00.A for the EXR dataflow: https://sdw-wsrest.ecb.europa.eu/service/data/EXR/M.USD.EUR.SP00.A
 
-- To retrieve the data for the EXR dataflow, for the supplied series keys, using wildcarding for the second dimension: http://a-sdw-wsrest.ecb.int/service/data/EXR/M..EUR.SP00.A
+- To retrieve the data for the EXR dataflow, for the supplied series keys, using wildcarding for the second dimension: https://sdw-wsrest.europa.eu/service/data/EXR/M..EUR.SP00.A
 
-- To retrieve the updates and revisions for the data matching the supplied series keys, using the OR operator for the second dimension: http://a-sdw-wsrest.ecb.int/service/data/EXR/M.USD+GBP+JPY.EUR.SP00.A?updatedAfter=2009-05-15T14%3A15%3A00%2B01%3A00
+- To retrieve the updates and revisions for the data matching the supplied series keys, using the OR operator for the second dimension: https://sdw-wsrest.ecb.europa.eu/service/data/EXR/M.USD+GBP+JPY.EUR.SP00.A?updatedAfter=2009-05-15T14%3A15%3A00%2B01%3A00
 As mentioned previously, the ISO 8601 timestamp needs to be percent-encoded.
 
-- To retrieve the data matching the supplied series key and restricting the start and end dates: http://a-sdw-wsrest.ecb.int/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2009-05-01&endPeriod=2009-05-31
-
-Note: The examples on this page use the **test** services provided by the ECB and are therefore not suitable for production use. To retrieve data and metadata from the **production** instance, please use the following [resource](https://sdw-wsrest.ecb.europa.eu) instead.
+- To retrieve the data matching the supplied series key and restricting the start and end dates: https://sdw-wsrest.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2009-05-01&endPeriod=2009-05-31
