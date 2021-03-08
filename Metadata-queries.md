@@ -22,7 +22,7 @@ protocol://wsEntryPoint/resource/agencyID/resourceID/version?detail=value&refere
 The path parameters are used to identify a particular metadata resource. In SDMX, a resource of a particular type (such as a code list) can be uniquely identified by combining the *identifier of the agency* maintaining the resource, the *identifier of the resource* and the *version* number. When the version number is not supplied, the `latest` version of the resource is returned.
 
 Let's take the example of the first version (1.0) of the frequency code list (with id CL_FREQ), maintained by the European Central Bank (id is ECB). In order to retrieve this, the following should be used: 
-http://a-sdw-wsrest.ecb.int/service/codelist/ECB/CL_FREQ/1.0.
+https://sdw-wsrest.ecb.europa.eu/service/codelist/ECB/CL_FREQ/1.0.
 
 ## Query parameters
 
@@ -76,14 +76,12 @@ For example, a dataflow only references a data structure definition and, in addi
 
 ## Examples
 
-- To retrieve version 1.0 of the DSD with id ECB_EXR1 maintained by the ECB, as well as the code lists and the concepts used in the DSD: http://a-sdw-wsrest.ecb.int/service/datastructure/ECB/ECB_EXR1/1.0?references=children.
+- To retrieve version 1.0 of the DSD with id ECB_EXR1 maintained by the ECB, as well as the code lists and the concepts used in the DSD: https://sdw-wsrest.ecb.europa.eu/service/datastructure/ECB/ECB_EXR1/1.0?references=children.
 
-- To retrieve the latest version in production of the DSD with id ECB_EXR1 maintained by the ECB, without the code lists and concepts of the DSD: http://a-sdw-wsrest.ecb.int/service/datastructure/ECB/ECB_EXR1.
+- To retrieve the latest version in production of the DSD with id ECB_EXR1 maintained by the ECB, without the code lists and concepts of the DSD: https://sdw-wsrest.ecb.europa.eu/service/datastructure/ECB/ECB_EXR1.
 
-- To retrieve all DSDs maintained by the ECB, as well as the dataflows using these DSDs: http://a-sdw-wsrest.ecb.int/service/datastructure/ECB?references=dataflow.
+- To retrieve all DSDs maintained by the ECB, as well as the dataflows using these DSDs: https://sdw-wsrest.ecb.europa.eu/service/datastructure/ECB?references=dataflow.
 
-- To retrieve the latest version in production of all code lists maintained by all maintenance agencies, but without the codes: http://a-sdw-wsrest.ecb.int/service/codelist?detail=allstubs.
+- To retrieve the latest version in production of all code lists maintained by all maintenance agencies, but without the codes: https://sdw-wsrest.ecb.europa.eu/service/codelist?detail=allstubs.
 
-- The structure keyword can be used to retrieve metadata regardless of their type (code list, concept scheme, etc.). For example, to retrieve, as stubs, the latest version in production of all maintainable artefacts maintained by the ECB: http://a-sdw-wsrest.ecb.int/service/structure/ECB?detail=allstubs.
-
-Note: The examples on this page use the **test** services provided by the ECB and are therefore not suitable for production use. To retrieve data and metadata from the **production** instance, please use the following [resource](https://sdw-wsrest.ecb.europa.eu) instead.
+- The structure keyword can be used to retrieve metadata regardless of their type (code list, concept scheme, etc.). For example, to retrieve, as stubs, the latest version in production of all maintainable artefacts maintained by the ECB: https://sdw-wsrest.ecb.europa.eu/service/structure/ECB?detail=allstubs.
