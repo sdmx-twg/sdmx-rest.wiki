@@ -20,6 +20,4 @@ The remaining path parameters (`agencyId`, `resourceID` and `version`) are used 
 
 ## Example
 
-In order to retrieve the XML schema that defines the validation rules for data structured according to version 1.0 of the ECB_EXR1 DSD maintained by the ECB, the following query should be executed: http://a-sdw-wsrest.ecb.int/service/schema/datastructure/ECB/ECB_EXR1/1.0
-
-Note: The examples on this page use the **test** services provided by the ECB and are therefore not suitable for production use. To retrieve data and metadata from the **production** instance, please use the following [resource](https://sdw-wsrest.ecb.europa.eu) instead.
+In order to retrieve the XML schema that defines the validation rules for data structured according to version 1.0 of the ECB_EXR1 DSD maintained by the ECB, the following query should be executed: https://sdw-wsrest.ecb.europa.eu/service/schema/datastructure/ECB/ECB_EXR1/1.0
